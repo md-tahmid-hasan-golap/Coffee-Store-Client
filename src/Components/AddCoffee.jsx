@@ -1,14 +1,33 @@
 import React from "react";
 import { FaArrowLeftLong } from "react-icons/fa6";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import Swal from "sweetalert2";
 
 const AddCoffee = () => {
+  const navigate = useNavigate();
   const handelAddCoffee = (e) => {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
     const data = Object.fromEntries(formData);
-    console.log(data);
+    // console.log(data);
+
+    fetch("http://localhost:5000/coffees", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(data),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.insertedId) {
+          Swal.fire({
+            title: "Add Coffee SuccessFully!",
+            icon: "success",
+            draggable: true,
+          });
+          navigate("/");
+        }
+      });
   };
 
   return (
