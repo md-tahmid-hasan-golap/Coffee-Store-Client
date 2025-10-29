@@ -7,7 +7,6 @@ const CoffeesCard = ({ coffee }) => {
   const { _id, photo, price, supplier, name } = coffee;
 
   const handelDelete = (_id) => {
-    // console.log(_id);
     Swal.fire({
       title: "Are you sure?",
       text: "You won't be able to revert this!",
@@ -24,9 +23,13 @@ const CoffeesCard = ({ coffee }) => {
           .then((res) => res.json())
           .then((data) => {
             if (data.isConfirmed) {
+              // ✅ এখানে UI update হচ্ছে
+              const remaining = coffees.filter((c) => c._id !== _id);
+              setCoffees(remaining);
+
               Swal.fire({
                 title: "Deleted!",
-                text: "Your file has been deleted.",
+                text: "Your coffee has been deleted.",
                 icon: "success",
               });
             }

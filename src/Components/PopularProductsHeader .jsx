@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import { FaCoffee } from "react-icons/fa";
 import { Link } from "react-router";
 import CoffeesCard from "./CoffeesCard";
 
 const PopularProductsHeader = ({ coffeeData }) => {
-  // console.log(coffeeData);
+  const [coffees, setCoffees] = useState(coffeeData);
+
   return (
     <div className="max-w-11/12 mx-auto">
       <div className="text-center my-10 space-y-3">
@@ -22,8 +23,13 @@ const PopularProductsHeader = ({ coffeeData }) => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {coffeeData.map((coffee) => (
-          <CoffeesCard coffee={coffee}></CoffeesCard>
+        {coffees.map((coffee) => (
+          <CoffeesCard
+            key={coffee._id}
+            coffee={coffee}
+            coffees={coffees}
+            setCoffees={setCoffees} // ✅ state update পাঠাচ্ছি
+          />
         ))}
       </div>
     </div>
